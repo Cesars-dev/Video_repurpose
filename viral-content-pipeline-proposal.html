@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposal – Viral Content Automation Pipeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-body: 'Inter', 'Helvetica Neue', sans-serif;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --color-bg: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-surface-2: #f3f0ec;
+  --color-border: #dcd9d5;
+  --color-text: #28251d;
+  --color-text-muted: #7a7974;
+  --color-text-faint: #bab9b4;
+  --color-primary: #01696f;
+  --color-primary-hover: #0c4e54;
+  --color-primary-light: #e0eeed;
+  --color-accent: #da7101;
+  --color-divider: #e8e5e0;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --shadow-sm: 0 1px 3px rgba(40,37,29,0.07);
+  --shadow-md: 0 4px 16px rgba(40,37,29,0.09);
+  --shadow-lg: 0 12px 40px rgba(40,37,29,0.12);
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+  --space-4: 1rem; --space-6: 1.5rem; --space-8: 2rem;
+  --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem;
+  --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3rem);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.65;
+}
+@media print {
+  body { background: white; }
+  .no-print { display: none !important; }
+  .page-break { page-break-before: always; }
+}
+
+/* ─── LAYOUT ─── */
+.wrapper {
+  max-width: 860px;
+  margin: var(--space-10) auto;
+  padding: 0 var(--space-6);
+}
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+/* ─── HEADER ─── */
+.proposal-header {
+  padding: var(--space-12) var(--space-12) var(--space-10);
+  background: linear-gradient(135deg, #0f3638 0%, #01696f 60%, #1a8a72 100%);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.proposal-header::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.proposal-header::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: 40%;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+}
+.logo-mark {
+  display: flex; align-items: center; gap: var(--space-3);
+  margin-bottom: var(--space-10);
+}
+.logo-icon {
+  width: 40px; height: 40px;
+  background: rgba(255,255,255,0.15);
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.logo-name {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+.proposal-label {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-bottom: var(--space-3);
+}
+.proposal-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: var(--space-4);
+}
+.proposal-subtitle {
+  font-size: var(--text-base);
+  opacity: 0.75;
+  max-width: 55ch;
+  line-height: 1.6;
+}
+.header-meta {
+  display: flex; gap: var(--space-8); margin-top: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+.meta-item label {
+  display: block;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.5;
+  margin-bottom: var(--space-1);
+}
+.meta-item span {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+/* ─── BODY ─── */
+.proposal-body {
+  padding: var(--space-10) var(--space-12);
+}
+@media (max-width: 640px) {
+  .proposal-header, .proposal-body { padding: var(--space-8) var(--space-6); }
+}
+
+/* ─── SECTIONS ─── */
+.section {
+  margin-bottom: var(--space-10);
+  padding-bottom: var(--space-10);
+  border-bottom: 1px solid var(--color-divider);
+}
+.section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+.section-label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: var(--space-3);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+}
+.section p {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+  max-width: 68ch;
+}
+.section p:last-child { margin-bottom: 0; }
+
+/* ─── DELIVERABLES ─── */
+.deliverable-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+.deliverable-card {
+  background: var(--color-surface-2);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+}
+.deliverable-icon {
+  width: 36px; height: 36px;
+  background: var(--color-primary-light);
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: var(--space-4);
+}
+.deliverable-icon svg { color: var(--color-primary); }
+.deliverable-card h4 {
+  font-size: var(--text-base);
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+  color: var(--color-text);
+}
+.deliverable-card p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+  max-width: 100%;
+}
+
+/* ─── ARCHITECTURE ─── */
+.arch-flow {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.arch-step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+}
+.arch-num {
+  width: 28px; height: 28px; min-width: 28px;
+  background: var(--color-primary);
+  color: white;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  margin-top: 1px;
+}
+.arch-step-content {}
+.arch-step-content strong {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 2px;
+}
+.arch-step-content span {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+.arch-step-content .tags {
+  display: flex; gap: var(--space-2); flex-wrap: wrap;
+  margin-top: var(--space-2);
+}
+.tag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: var(--radius-full, 999px);
+  background: var(--color-primary-light);
+  color: var(--color-primary-hover);
+}
+.tag.orange {
+  background: #fdefd7;
+  color: #9a5000;
+}
+.tag.gray {
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+}
+.arch-connector {
+  width: 2px; height: 14px;
+  background: var(--color-border);
+  margin-left: 18px;
+}
+
+/* ─── PLATFORM TABLE ─── */
+.platform-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-6);
+  font-size: var(--text-sm);
+}
+.platform-table th {
+  text-align: left;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 2px solid var(--color-divider);
+}
+.platform-table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-divider);
+  color: var(--color-text-muted);
+  vertical-align: middle;
+}
+.platform-table td:first-child {
+  color: var(--color-text);
+  font-weight: 500;
+}
+.platform-table tr:last-child td { border-bottom: none; }
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.badge.free { background: #d4f5e9; color: #1a6b4a; }
+.badge.included { background: var(--color-primary-light); color: var(--color-primary-hover); }
+.badge.optional { background: #fdefd7; color: #9a5000; }
+
+/* ─── INVESTMENT ─── */
+.investment-block {
+  background: linear-gradient(135deg, #0f3638 0%, #01696f 100%);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8) var(--space-10);
+  color: white;
+  margin-top: var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+.investment-price .label {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+  margin-bottom: var(--space-2);
+}
+.investment-price .amount {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1;
+}
+.investment-price .sub {
+  font-size: var(--text-xs);
+  opacity: 0.6;
+  margin-top: var(--space-1);
+}
+.investment-includes ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.investment-includes li {
+  font-size: var(--text-sm);
+  opacity: 0.85;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.investment-includes li::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  flex-shrink: 0;
+}
+.upsell-block {
+  margin-top: var(--space-4);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.upsell-price {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+.upsell-desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.upsell-desc strong { color: var(--color-text); }
+
+/* ─── TIMELINE ─── */
+.timeline {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.timeline-item {
+  display: flex;
+  gap: var(--space-5);
+  position: relative;
+}
+.timeline-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 26px;
+  bottom: -8px;
+  width: 2px;
+  background: var(--color-border);
+}
+.timeline-dot {
+  width: 24px; height: 24px; min-width: 24px;
+  border: 2px solid var(--color-primary);
+  background: var(--color-surface);
+  border-radius: 50%;
+  margin-top: 2px;
+  position: relative;
+  z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+}
+.timeline-dot.filled { background: var(--color-primary); }
+.timeline-dot.filled::after {
+  content: '';
+  width: 8px; height: 8px;
+  background: white;
+  border-radius: 50%;
+}
+.timeline-content {
+  padding-bottom: var(--space-8);
+}
+.timeline-content strong {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+.timeline-content span {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* ─── SCOPE NOTES ─── */
+.scope-list {
+  list-style: none;
+  margin-top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.scope-list li {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  line-height: 1.5;
+}
+.scope-list li .icon-check { color: #1a6b4a; }
+.scope-list li .icon-x { color: #a12c7b; }
+
+/* ─── FOOTER ─── */
+.proposal-footer {
+  padding: var(--space-8) var(--space-12);
+  background: var(--color-surface-2);
+  border-top: 1px solid var(--color-divider);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.footer-note {
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+}
+.cta-btn {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full, 999px);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 180ms ease;
+}
+.cta-btn:hover { background: var(--color-primary-hover); }
+
+/* ─── PRINT ─── */
+@media print {
+  .wrapper { margin: 0; padding: 0; }
+  .card { box-shadow: none; border-radius: 0; }
+  body { background: white; }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- ══ HEADER ══ -->
+  <header class="proposal-header">
+    <div class="logo-mark">
+      <div class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+      </div>
+      <span class="logo-name">Diallux AI</span>
+    </div>
+    <p class="proposal-label">Service Proposal</p>
+    <h1 class="proposal-title">Viral Content Discovery<br>&amp; Automation Pipeline</h1>
+    <p class="proposal-subtitle">Automated multi-platform video discovery, human-in-the-loop review, and streamlined content ingestion — zero ongoing subscription cost.</p>
+    <div class="header-meta">
+      <div class="meta-item">
+        <label>Prepared for</label>
+        <span>Your Company</span>
+      </div>
+      <div class="meta-item">
+        <label>Prepared by</label>
+        <span>Diallux AI</span>
+      </div>
+      <div class="meta-item">
+        <label>Date</label>
+        <span>April 2026</span>
+      </div>
+      <div class="meta-item">
+        <label>Version</label>
+        <span>1.0</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="proposal-body">
+
+    <!-- ══ OVERVIEW ══ -->
+    <section class="section">
+      <p class="section-label">Overview</p>
+      <h2 class="section-title">What This System Does</h2>
+      <p>This solution is a fully automated pipeline that discovers viral videos published across social media platforms, downloads them to your server, and routes them through a human approval step before they are made available on your platform. No manual searching. No missed posts. No expensive third-party subscriptions.</p>
+      <p>The entire system runs on your own infrastructure — a standard Linux server or VPS — with no recurring software licensing fees. All components are open-source or use free API tiers.</p>
+    </section>
+
+    <!-- ══ DELIVERABLES ══ -->
+    <section class="section">
+      <p class="section-label">Scope of Work</p>
+      <h2 class="section-title">What You Receive</h2>
+      <div class="deliverable-grid">
+        <div class="deliverable-card">
+          <div class="deliverable-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h4>Multi-Platform Discovery</h4>
+          <p>Automated keyword search across YouTube, Instagram, and Twitter/X on a configurable schedule.</p>
+        </div>
+        <div class="deliverable-card">
+          <div class="deliverable-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+          <h4>Automatic Video Download</h4>
+          <p>Approved or discovered videos are downloaded directly to your server folder — ready to use.</p>
+        </div>
+        <div class="deliverable-card">
+          <div class="deliverable-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h4>Human-in-the-Loop Review</h4>
+          <p>Every discovered video is sent for your review before download. One-click approve or reject via Telegram or email.</p>
+        </div>
+        <div class="deliverable-card">
+          <div class="deliverable-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h4>Deduplication &amp; Logging</h4>
+          <p>Tracks all previously seen content — never downloads the same video twice. Full audit log of all activity.</p>
+        </div>
+        <div class="deliverable-card">
+          <div class="deliverable-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h4>Self-Hosted Dashboard</h4>
+          <p>Automation dashboard running on your own server — full visibility and control over the pipeline at all times.</p>
+        </div>
+        <div class="deliverable-card">
+          <div class="deliverable-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h4>AI Content Tagging (Optional)</h4>
+          <p>A local AI model running on your server auto-generates titles, descriptions, and hashtags for repurposing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ ARCHITECTURE ══ -->
+    <section class="section">
+      <p class="section-label">Technical Architecture</p>
+      <h2 class="section-title">How It Works</h2>
+      <p>The pipeline is composed of five sequential stages, each running as automated nodes inside a self-hosted our automation engine instance. The entire stack runs on a single Linux server or VPS — no external paid services required.</p>
+
+      <div class="arch-flow">
+        <div class="arch-step">
+          <div class="arch-num">1</div>
+          <div class="arch-step-content">
+            <strong>Scheduled Trigger</strong>
+            <span>A scheduled trigger initiates discovery runs on a configurable interval (e.g., every 6 hours or daily).</span>
+            <div class="tags"><span class="tag">Custom Scheduler</span><span class="tag">No cost</span></div>
+          </div>
+        </div>
+        <div class="arch-connector"></div>
+        <div class="arch-step">
+          <div class="arch-num">2</div>
+          <div class="arch-step-content">
+            <strong>Multi-Platform Discovery</strong>
+            <span>Parallel search across social platforms using our custom scraping layer. Results are filtered by keyword relevance and video type.</span>
+            <div class="tags">
+              <span class="tag">Custom Scraper — YouTube</span>
+              <span class="tag">Custom Scraper — Twitter/X</span>
+              <span class="tag">Custom Scraper — Instagram</span>
+            </div>
+          </div>
+        </div>
+        <div class="arch-connector"></div>
+        <div class="arch-step">
+          <div class="arch-num">3</div>
+          <div class="arch-step-content">
+            <strong>Deduplication &amp; Queue</strong>
+            <span>Each result is checked against a local deduplication database to filter out already-processed content. New items enter the review queue.</span>
+            <div class="tags"><span class="tag">Deduplication Engine</span><span class="tag">Custom Logic Layer</span><span class="tag">No cost</span></div>
+          </div>
+        </div>
+        <div class="arch-connector"></div>
+        <div class="arch-step">
+          <div class="arch-num">4</div>
+          <div class="arch-step-content">
+            <strong>Human-in-the-Loop Review</strong>
+            <span>A digest notification is sent to your team with video thumbnails, titles, and source links. You approve or reject each item with one tap. Approved items proceed automatically.</span>
+            <div class="tags"><span class="tag">Notification System</span><span class="tag">Approval Webhook</span><span class="tag orange">Human Approval Step</span></div>
+          </div>
+        </div>
+        <div class="arch-connector"></div>
+        <div class="arch-step">
+          <div class="arch-num">5</div>
+          <div class="arch-step-content">
+            <strong>Download &amp; Delivery</strong>
+            <span>Approved videos are downloaded automatically to a structured folder on your server using a custom download engine. Metadata (title, source URL, date) is saved alongside each file. Optionally, a locally-running AI model generates repurposing copy.</span>
+            <div class="tags"><span class="tag">Custom Download Engine</span><span class="tag">Local AI Model</span><span class="tag gray">Optional: Automated Publishing</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PLATFORMS ══ -->
+    <section class="section">
+      <p class="section-label">Platform Coverage</p>
+      <h2 class="section-title">Supported Sources</h2>
+      <p>All discovery methods use either official free-tier APIs or publicly accessible data — no paid proxies, no scraping risk.</p>
+      <table class="platform-table">
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Method</th>
+            <th>Cost</th>
+            <th>Limit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>YouTube</td>
+            <td>Official Data API v3 — keyword + hashtag search</td>
+            <td><span class="badge free">Free</span></td>
+            <td>10,000 units / day</td>
+          </tr>
+          <tr>
+            <td>Twitter / X</td>
+            <td>Custom scraper — video post search</td>
+            <td><span class="badge free">Free</span></td>
+            <td>1,500 reads / month</td>
+          </tr>
+          <tr>
+            <td>Instagram</td>
+            <td>Custom scraper — public profile &amp; hashtag extraction</td>
+            <td><span class="badge free">Free</span></td>
+            <td>Public content only</td>
+          </tr>
+          <tr>
+            <td>Additional sources</td>
+            <td>Custom-designed scraper for TikTok, Facebook &amp; LinkedIn</td>
+            <td><span class="badge optional">Optional add-on</span></td>
+            <td>By request</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ══ INVESTMENT ══ -->
+    <section class="section">
+      <p class="section-label">Investment</p>
+      <h2 class="section-title">Pricing &amp; What's Included</h2>
+      <p>This is a one-time project fee covering full design, build, deployment, and documentation of the pipeline on your server.</p>
+      <div class="investment-block">
+        <div class="investment-price">
+          <div class="label">One-Time Setup Fee</div>
+          <div class="amount">$300</div>
+          <div class="sub">USD · One-time payment</div>
+        </div>
+        <div class="investment-includes">
+          <ul>
+            <li>Full automation pipeline — built &amp; deployed on your server</li>
+            <li>YouTube, Instagram &amp; Twitter discovery configured</li>
+            <li>Human-in-the-loop review notifications (Telegram)</li>
+            <li>Custom download automation</li>
+            <li>Deduplication database setup</li>
+            <li>2-hour onboarding &amp; training session included</li>
+          </ul>
+        </div>
+      </div>
+      <div class="upsell-block" style="margin-top:var(--space-4); border-left: 3px solid var(--color-primary);">
+        <div style="font-size:var(--text-xs);text-transform:uppercase;letter-spacing:0.1em;color:var(--color-primary);font-weight:600;margin-bottom:var(--space-2);">Included at No Extra Cost</div>
+        <div class="upsell-desc"><strong>2-Hour Onboarding Training:</strong> A dedicated two-hour session walking your team through how the system works, how to approve content, and how to manage the pipeline going forward. This is the full extent of included support.</div>
+      </div>
+      <div class="upsell-block" style="margin-top:var(--space-3); background:var(--color-surface-2);">
+        <div style="font-size:var(--text-xs);text-transform:uppercase;letter-spacing:0.1em;color:var(--color-text-muted);font-weight:600;margin-bottom:var(--space-2);">Not Included in This Proposal</div>
+        <div class="upsell-desc" style="color:var(--color-text-muted);">Additional features, platform integrations, modifications, or troubleshooting after delivery are <strong style="color:var(--color-text)">outside the scope of this agreement</strong>. Any future changes or support can be negotiated separately — we are happy to discuss.</div>
+      </div>
+    </section>
+
+    <!-- ══ TIMELINE ══ -->
+    <section class="section">
+      <p class="section-label">Timeline</p>
+      <h2 class="section-title">Delivery in 7 Days</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot filled"></div>
+          <div class="timeline-content">
+            <strong>Day 1 — Setup &amp; Configuration</strong>
+            <span>Automation engine deployed on your server. API keys configured for all platforms. Folder structure and database initialized.</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <strong>Day 2–3 — Pipeline Build</strong>
+            <span>Discovery nodes built for all three platforms. Deduplication logic implemented. Custom download automation wired in.</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <strong>Day 4 — Review Flow Build</strong>
+            <span>Telegram human-in-the-loop approval system built and connected. Approve/reject webhooks wired back into the pipeline. Full flow connected end-to-end.</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <strong>Day 5–6 — Testing &amp; Refinement</strong>
+            <span>Full live pipeline runs executed across all three platforms. Edge cases handled (rate limits, deleted posts, duplicate detection). Keyword filters tuned. Notification formatting refined based on real results.</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <strong>Day 7 — Delivery &amp; Handover</strong>
+            <span>Documentation delivered. 2-hour onboarding session completed with your team. Pipeline live, verified, and handed over.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SCOPE ══ -->
+    <section class="section">
+      <p class="section-label">Scope Boundaries</p>
+      <h2 class="section-title">What's In &amp; Out of Scope</h2>
+      <ul class="scope-list">
+        <li><span class="icon-check">✔</span> Custom automation pipeline design and deployment</li>
+        <li><span class="icon-check">✔</span> YouTube, Instagram, Twitter/X discovery (free tiers)</li>
+        <li><span class="icon-check">✔</span> Custom download automation to server folder</li>
+        <li><span class="icon-check">✔</span> Human review and approval notification system</li>
+        <li><span class="icon-check">✔</span> Deduplication database and activity logs</li>
+        <li><span class="icon-check">✔</span> Basic AI content tagging (optional, runs locally on your server)</li>
+        <li><span class="icon-check">✔</span> Setup documentation and 2-hour onboarding session</li>
+        <li><span class="icon-x">✖</span> Hosting or VPS costs (client provides their own server)</li>
+        <li><span class="icon-x">✖</span> API key registration (client registers their own free accounts)</li>
+        <li><span class="icon-x">✖</span> Video editing or post-production</li>
+      </ul>
+    </section>
+
+    <!-- ══ NEXT STEPS ══ -->
+    <section class="section">
+      <p class="section-label">Next Steps</p>
+      <h2 class="section-title">How to Get Started</h2>
+      <p>The pipeline ends with <strong>your team in full control</strong>: every discovered video is sent for human review before anything is saved or acted upon. You approve or reject each piece of content — nothing is downloaded or published without your explicit sign-off. Automated posting is not part of this scope; this proposal delivers a discovery, review, and download system that puts the final decision in your hands at every step.</p>
+      <p>To get started, simply confirm acceptance of this proposal. Work begins immediately upon receipt of the project fee and the pipeline will be live within 7 business days. Ready to move forward? <a href="https://cal.com/jay-with-dialux/business-meeting" target="_blank" style="color:var(--color-primary);font-weight:600;text-decoration:none;">Schedule a quick meeting here</a> — we'll walk through any questions and get started right away.</p>
+    </section>
+
+  </div><!-- end proposal-body -->
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="proposal-footer">
+    <span class="footer-note">© 2026 Diallux AI · This proposal is valid for 7 days from the date above.</span>
+    <a href="https://cal.com/jay-with-dialux/business-meeting" target="_blank" class="cta-btn no-print">Schedule a Meeting →</a>
+  </footer>
+
+</div><!-- end card -->
+</div><!-- end wrapper -->
+</body>
+</html>
